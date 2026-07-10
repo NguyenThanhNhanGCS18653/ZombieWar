@@ -1,6 +1,6 @@
-using System.Collections.Generic;
-using UnityEditor.Overlays;
 using UnityEngine;
+using ZombieWar.Enemy;
+using System.Collections.Generic;
 
 [CreateAssetMenu(menuName = "Game/LevelConfig")]
 public class LevelConfig : ScriptableObject

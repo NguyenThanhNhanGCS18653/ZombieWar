@@ -1,16 +1,19 @@
-using UnityEngine;
+﻿using UnityEngine;
+using ZombieWar.Core;
 
-public class PlayerHealth : MonoBehaviour
+public class PlayerHealth : MonoBehaviour, IDamageable
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    [SerializeField] private float maxHealth = 100f;
+    private float _current;
+    public bool IsDead { get; private set; }
 
-    // Update is called once per frame
-    void Update()
+    private void Awake() => _current = maxHealth;
+
+    public void TakeDamage(float amount, Vector3 hitPoint, Vector3 hitNormal)
     {
-        
+        if (IsDead) return;
+        _current -= amount;
+        Debug.Log($"Player nhận {amount} damage, còn {_current} HP");
+        if (_current <= 0f) IsDead = true;
     }
 }

@@ -1,5 +1,4 @@
 ﻿using UnityEngine;
-using ZombieWar.Player;
 
 namespace ZombieWar.Player
 {
@@ -23,10 +22,6 @@ namespace ZombieWar.Player
         [SerializeField] private float rotationSpeed = 12f;
         [SerializeField] private float gravity = -9.81f;
 
-        [Header("Animation (đọc ở bước sau - Ngày 2)")]
-        [SerializeField] private Animator animator;
-        private static readonly int SpeedParam = Animator.StringToHash("Speed");
-
         private CharacterController _controller;
         private Vector3 _velocity;
         private Vector3 _moveDirection;
@@ -38,7 +33,6 @@ namespace ZombieWar.Player
         private void Awake()
         {
             _controller = GetComponent<CharacterController>();
-            if (animator == null) animator = GetComponentInChildren<Animator>();
         }
 
         private void Update()
@@ -47,7 +41,6 @@ namespace ZombieWar.Player
             ApplyGravity();
             Move();
             Rotate();
-            UpdateAnimator();
         }
 
         private void ReadInput()
@@ -95,14 +88,6 @@ namespace ZombieWar.Player
 
             Quaternion targetRotation = Quaternion.LookRotation(_moveDirection, Vector3.up);
             transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
-        }
-
-        private void UpdateAnimator()
-        {
-            if (animator != null)
-            {
-                animator.SetFloat(SpeedParam, CurrentSpeed01, 0.1f, Time.deltaTime);
-            }
         }
     }
 }
